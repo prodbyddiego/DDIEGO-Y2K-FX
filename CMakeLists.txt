@@ -49,6 +49,7 @@ target_include_directories(DDIEGO_Y2K_FX PRIVATE Source)
 target_compile_definitions(DDIEGO_Y2K_FX PRIVATE
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
+    JUCE_VST3_CAN_REPLACE_VST2=0
 )
 
 target_link_libraries(DDIEGO_Y2K_FX PRIVATE
