@@ -12,6 +12,12 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(JUCE)
 
+if(APPLE)
+    set(DDIEGO_PLUGIN_FORMATS VST3 AU)
+else()
+    set(DDIEGO_PLUGIN_FORMATS VST3)
+endif()
+
 juce_add_plugin(DDIEGO_Y2K_FX
     COMPANY_NAME "DDIEGO"
     BUNDLE_ID "com.ddiego.y2kfx"
@@ -23,11 +29,13 @@ juce_add_plugin(DDIEGO_Y2K_FX
     COPY_PLUGIN_AFTER_BUILD FALSE
     PLUGIN_MANUFACTURER_CODE DDie
     PLUGIN_CODE Y2K1
-    FORMATS VST3
+    FORMATS ${DDIEGO_PLUGIN_FORMATS}
     PRODUCT_NAME "DDIEGO Y2K FX"
 )
 
 target_sources(DDIEGO_Y2K_FX PRIVATE
+    Source/BatteryDegradation.cpp
+    Source/EffectSuite.cpp
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
     Source/GranularEngine.cpp
