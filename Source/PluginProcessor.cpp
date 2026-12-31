@@ -883,3 +883,8 @@ void DDIEGO_Y2K_FXAudioProcessor::setStateInformation(const void* data, int size
         parameters.replaceState(restored);
     }
 }
+
+juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
+{
+    return new DDIEGO_Y2K_FXAudioProcessor();
+}
