@@ -7,6 +7,7 @@
 class BatteryDegradation
 {
 public:
+    BatteryDegradation() = default;
     void prepare(double sampleRate, int channels);
     void process(juce::AudioBuffer<float>& buffer,
                  bool enabled,

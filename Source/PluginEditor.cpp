@@ -451,8 +451,10 @@ void DDIEGO_Y2K_FXAudioProcessorEditor::drawDevice(juce::Graphics& g)
 {
     const auto theme = processor.getThemeIndex();
     const auto body = designBounds(12.0f, 8.0f, 396.0f, 684.0f);
+    juce::Path bodyPath;
+    bodyPath.addRoundedRectangle(body, 32.0f);
     juce::DropShadow(juce::Colour(0xb0000000), 18, { 0, 9 })
-        .drawForRoundedRectangle(g, body, 32.0f);
+        .drawForPath(g, bodyPath);
 
     const auto bodyTop = theme == 1 ? juce::Colour(0xff515a62)
                        : theme == 2 ? juce::Colour(0xffc1dbe4)
@@ -482,8 +484,10 @@ void DDIEGO_Y2K_FXAudioProcessorEditor::drawDevice(juce::Graphics& g)
     }
 
     const auto bezel = designBounds(30.0f, 32.0f, 360.0f, 316.0f);
+    juce::Path bezelPath;
+    bezelPath.addRoundedRectangle(bezel, 24.0f);
     juce::DropShadow(juce::Colour(0x80000000), 7, { 0, 3 })
-        .drawForRoundedRectangle(g, bezel, 24.0f);
+        .drawForPath(g, bezelPath);
     g.setGradientFill(juce::ColourGradient(juce::Colour(0xff333b40), 42.0f, 33.0f,
                                             juce::Colour(0xff101619), 367.0f, 344.0f,
                                             false));
@@ -526,7 +530,8 @@ void DDIEGO_Y2K_FXAudioProcessorEditor::drawPad(juce::Graphics& g)
     g.setColour(juce::Colour(0xff667177).withAlpha(0.78f));
     g.drawEllipse(pad, 1.0f);
 
-    auto drawKey = [&g](juce::Rectangle<float> bounds, PadAction action, const char* label)
+    auto drawKey = [this, &g](juce::Rectangle<float> bounds,
+                              PadAction action, const char* label)
     {
         const auto isPressed = pressedAction == action;
         const auto faceTop = isPressed ? juce::Colour(0xffa8b2b5) : juce::Colour(0xfff4f5f3);
@@ -676,7 +681,7 @@ void DDIEGO_Y2K_FXAudioProcessorEditor::drawStatusBar(juce::Graphics& g)
 
     g.setColour(juce::Colour(0xffbfdce5).withAlpha(0.8f));
     g.drawRoundedRectangle(330.0f, 52.0f, 25.0f, 12.0f, 2.0f, 1.0f);
-    g.fillRectangle(355.0f, 55.5f, 2.5f, 5.0f);
+    g.fillRect(355.0f, 55.5f, 2.5f, 5.0f);
     for (int i = 0; i < 3; ++i)
     {
         g.setColour(juce::Colour(0xff536b76).withAlpha(0.85f));

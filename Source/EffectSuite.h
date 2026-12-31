@@ -8,6 +8,8 @@
 class EffectSuite
 {
 public:
+    EffectSuite() = default;
+
     struct Controls
     {
         bool eqEnabled = false;
